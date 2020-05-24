@@ -4,4 +4,4 @@ First, the changes of the code with respect to the original repository need to b
 
 Secondly, we would like to add these changes, the ones required to make the ev3dev API work with the simulator, to a different version of the ev3dev API. The git command 'rebase' can replay commits onto a different branch. Hence, create a new branch from the branch that was created in the first step, for example with `git checkout -b fake-<new version ev3dev API>`. On this new branch, execute the command `git rebase -i tags/<desired version>`. This replays our commit(s) with the changes on the desired version of the ev3dev library, one commit at a time. It might be required to fix merge issues, because the changes cannot be automatically applied by git.
 
-Afterwards run the unit and system test to determine if there are manual changed required to let the simulator work.
+Afterwards run the unit and system test to determine if there are manual changed required to let the simulator work. An example of a fork that has applied these changes is [this example repository](https://github.com/NielsOkker/ev3dev-lang-python/tree/fake-2.1.0).
