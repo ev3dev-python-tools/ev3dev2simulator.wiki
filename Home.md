@@ -63,8 +63,8 @@ The simulator is configured with command line options. The most import option is
 
 Using your own playing field is also possible. A playing field is described by a '.yaml' file. Start the simulator with `ev3dev2simulator -t <relative path to your .yaml file>`. An example file can be found [here](example_world_config.yaml). The two standard playing fields are shown below.
 
-<img src="img/small.PNG" height="340" />
-<img src="img/large.PNG" height="340" />
+<img src="img/small.PNG" height="330" />
+<img src="img/large.PNG" height="330" />
 
 All possible command line options are shown below.
 
