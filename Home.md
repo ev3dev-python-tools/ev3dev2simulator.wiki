@@ -26,7 +26,7 @@ simulator.
 
 ## Getting started
 
-The only prerequisites for the simulator are python 3.7 and pip. Installation instructions can be found [here](https://docs.python.org/3/using/index.html). Simulating robot sound works out of the box for Windows and macOS users. Linux user need to install [espeak](http://espeak.sourceforge.net/).
+The only prerequisites for the simulator are python 3.7 and pip. Installation instructions for Python can be found [here](https://docs.python.org/3/using/index.html). Simulating robot sound works out of the box for Windows and macOS users. Linux user need to install [espeak](http://espeak.sourceforge.net/).
 
 The simulator is installed with pip using:
 ```sh
