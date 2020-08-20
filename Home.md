@@ -8,8 +8,8 @@ robots to be executed in a virtual environment without any modifications
 to the code. After running the simulator, a user can run multiple Python
 applications as if they run on a [Lego Mindstorms EV3 Brick](https://www.lego.com/en-us/product/ev3-intelligent-brick-45500). The
 simulator is designed specifically to simulate bricks running the
-operating system ev3dev\[2\] and its corresponding ev3dev Python
-library\[3\]. The second version of this library is called 'ev3dev2'.
+operating system [ev3dev](https://www.ev3dev.org/) and its corresponding [ev3dev Python
+library](https://github.com/ev3dev/ev3dev-lang-python). The second version of this library is called 'ev3dev2'.
 
 As the image below shows, the simulator can be configured to simulate
 multiple robots that each consist of multiple bricks. Multiple bricks on
@@ -101,16 +101,3 @@ To reset the playing field, all scripts controlling bricks should be stopped. If
 To support communication between bricks, the [PyBluez](https://github.com/pybluez/pybluez) BluetoothSocket is also simulated by the ev3dev2simulator. The Bluetooth connection is simulated using a regular TCP/IP socket as shown in the figure below. To use Bluetooth, import the globally available module using `import bluetooth`. An example on how to use Bluetooth can be found [here](https://github.com/ev3dev-python-tools/ev3dev2simulator/blob/internship-niels-okker/testprograms/BluetoothHelper.py). 
 
 <img src="img/image5.png" height="200" />
-
-
-1.  <https://www.lego.com/en-us/product/ev3-intelligent-brick-45500>
-
-2.  <https://www.ev3dev.org/>
-
-3.  <https://github.com/ev3dev/ev3dev-lang-python>
-
-4.  http://espeak.sourceforge.net/
-
-5.  <https://arcade.academy/>
-
-6.  <http://www.pymunk.org/en/latest>
