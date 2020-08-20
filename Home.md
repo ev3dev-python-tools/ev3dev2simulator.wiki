@@ -61,7 +61,7 @@ The simulator is configured with command line options. The most import option is
 * 'config_large', a big playing field with a large mars rover (one with two bricks), three lakes with holes, and two rocks, of which one can be pushed and one is too heavy to be pushed.
 * 'config_large2', same as 'config_large', but with two big mars rovers.
 
-Using your own playing field is also possible. A playing field is described by a '.yaml' file. Start the simulator with `ev3dev2simulator -t <relative path to your .yaml file>`. An example file can be found [here](example_world_config.yaml). The two standard playing fields are shown below.
+Using your own playing field is also possible. A playing field is described by a '.yaml' file. Start the simulator with `ev3dev2simulator -t <relative path to your .yaml file>`. An example file can be found [here](example_world_config.yaml). Two standard playing fields are shown below.
 
 <img src="img/small.PNG" height="280" />
 <img src="img/large.PNG" height="280" />
