@@ -37,7 +37,7 @@ After installation, the simulator can be run with the command:
 ev3dev2simulator
 ```
 
-Based on the configuration of the simulator, it will tell which brick should be connected, e.g, which script should be run. Run the python script that would normally be run on the brick. An example that work with the default configuration is shown below. The fake ev3dev2 module will handle the connection with the simulator.
+Based on the configuration of the simulator, it will tell which brick should be connected, e.g, which script should be run. Run the python script that would normally be run on the brick. An example that works with the default configuration is shown below. The fake ev3dev2 module will handle the connection with the simulator.
 
 ```python
 #!/usr/bin/env python3
