@@ -1,4 +1,4 @@
-Welcome to the ev3dev2simulator wiki! This page contains the user manual showing how the simulator can be used. For information on how the simulator internally works, please consult: https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki/Technical-Specification.
+Welcome to the ev3dev2simulator wiki! This page contains the user manual showing how the simulator can be used. For information on how the simulator internally works, please consult [the technical specification](https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki/Technical-Specification).
 
 
 # User manual
