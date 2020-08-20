@@ -28,11 +28,11 @@ simulator.
 
 The only prerequisites for the simulator are python 3.7 and pip. Installation instructions for Python can be found [here](https://docs.python.org/3/using/index.html). Simulating robot sound works out of the box for Windows and macOS users. Linux user need to install [espeak](http://espeak.sourceforge.net/).
 
-The simulator is installed with pip using:
+The simulator is installed with pip using the following command:
 ```sh
 pip install ev3dev2simulator
 ```
-Then you can just run the simulator by running the executable:
+After installation, the simulator can be run with the command:
 ```sh
 ev3dev2simulator
 ```
