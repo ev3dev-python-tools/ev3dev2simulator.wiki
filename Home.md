@@ -6,7 +6,7 @@ Welcome to the ev3dev2simulator wiki! This page contains the user manual showing
 The ev3dev2simulator allows code designed for Lego Mindstorms EV3
 robots to be executed in a virtual environment without any modifications
 to the code. After running the simulator, a user can run multiple Python
-applications as if they run on a Lego Mindstorms EV3 Brick\[1\]. The
+applications as if they run on a [Lego Mindstorms EV3 Brick](https://www.lego.com/en-us/product/ev3-intelligent-brick-45500). The
 simulator is designed specifically to simulate bricks running the
 operating system ev3dev\[2\] and its corresponding ev3dev Python
 library\[3\]. The second version of this library is called 'ev3dev2'.
