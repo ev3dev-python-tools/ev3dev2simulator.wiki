@@ -62,7 +62,7 @@ while True:
         drive()
 ```
 
-## Configurating the simulator
+## Configuring the simulator
 
 The simulator is configured with command line options. The most import option is the desired playing field. The playing field configuration describes the dimensions of the playing field, the robots and additional obstacles that are in the virtual world. By starting the simulator with `ev3dev2simulator -t config_large` a playground with a bigger robot is opened. All included playing fields are: 
 
