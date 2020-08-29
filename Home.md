@@ -1,16 +1,14 @@
-Welcome to the ev3dev2simulator wiki! This page contains the user manual showing how the simulator can be used. For information on how the simulator internally works, please consult [the technical specification](https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki/Technical-Specification).
+Welcome to the ev3dev2simulator wiki! The ev3dev2simulator allows code designed for Lego Mindstorms EV3 robots to be executed in a virtual environment without any modifications
+to the code. After running the simulator, a user can run multiple Python applications as if they run on a [Lego Mindstorms EV3 Brick](https://www.lego.com/en-us/product/ev3-intelligent-brick-45500) with the exact same scripts. The simulator will request a script to be run for each brick that is configured in the simulator. This page contains the user manual showing how the simulator can be used. For information on how the simulator internally works, please consult [the technical specification](https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki/Technical-Specification).
 
 
 # User manual
 
-The ev3dev2simulator allows code designed for Lego Mindstorms EV3
-robots to be executed in a virtual environment without any modifications
-to the code. After running the simulator, a user can run multiple Python
-applications as if they run on a [Lego Mindstorms EV3 Brick](https://www.lego.com/en-us/product/ev3-intelligent-brick-45500) with the exact same scripts. The simulator will request a script for each brick that is configured in the simulator. The simulator is designed specifically to simulate bricks running the
-operating system [ev3dev](https://www.ev3dev.org/) and its corresponding [ev3dev Python
-library](https://github.com/ev3dev/ev3dev-lang-python). The second version of this library is called 'ev3dev2'.
+The simulator is designed specifically to simulate bricks running the operating system [ev3dev](https://www.ev3dev.org/) and its corresponding [ev3dev Python library](https://github.com/ev3dev/ev3dev-lang-python). The second version of this library is called 'ev3dev2'. The simulator is currently developed to support version 2.0.0b5 of the ev3dev2 library. The simulator is tested with version 3.7 of Python, but should work for Python 3.6 and all subsequent versions.
 
-The simulator can be configured to simulate multiple robots that each consist of multiple bricks. Multiple bricks on a robot are useful to allow additional sensors and actuators to be connected. The software created by the user that would be run on a brick, now does not connect to the normal ev3dev API/library that is installed on an actual brick, but uses a fake ev3dev API that is provided with the simulator. This fake API automatically connects to the simulator.
+The simulator can be configured to simulate multiple robots that each consist of multiple bricks. Multiple bricks on a robot are useful to allow additional sensors and actuators to be connected. The software created by the user that would be run on a brick does not connect to the normal ev3dev API/library that is installed on an actual brick, but uses a fake ev3dev API that is provided with the simulator. This fake API automatically connects to the simulator. There are two predefined playing fields included with the simulator, a small field with a small robot, and a big playing field with a big robot. It is also possible to [create your own playing field and robots](https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki#configuring-the-simulator). 
+
+To support communication between bricks, the [PyBluez](https://github.com/pybluez/pybluez) BluetoothSocket is also simulated by the ev3dev2simulator. To use Bluetooth, import the globally available module using `import bluetooth`.
 
 
 ## Getting started
@@ -26,7 +24,7 @@ After installation, the simulator can be run with the command:
 ev3dev2simulator
 ```
 
-Based on the configuration of the simulator, it will tell which brick should be connected, e.g, which script should be run. Run the python script that would normally be run on the brick. An example that works with the default configuration is shown below. The fake ev3dev2 module will handle the connection with the simulator.
+Based on the configuration of the simulator, it will tell which brick should be connected, e.g, which script should be run. Run the python script that would normally be run on the brick in a terminal on your own computer. After starting one script, the simulator will tell which script should be started next (if the configuration consists of multiple bricks). An example of a scripts that works with the default configuration is shown below. The fake ev3dev2 module will handle the connection with the simulator.
 
 ```python
 #!/usr/bin/env python3
@@ -55,15 +53,16 @@ while True:
 
 The simulator is configured with command line options. The most import option is the desired playing field. The playing field configuration describes the dimensions of the playing field, the robots and additional obstacles that are in the virtual world. By starting the simulator with `ev3dev2simulator -t config_large` a playground with a bigger robot is opened. All included playing fields are: 
 
-* 'config_small', a small playing field with a small mars rover, three lakes and a bottle.
+* 'config_small', a small playing field with a small mars rover, three lakes and a bottle. See the image below on the left.
 * 'config_small2', same as 'config_small', but with two small mars rovers.
-* 'config_large', a big playing field with a large mars rover (one with two bricks), three lakes with holes, and two rocks, of which one can be pushed and one is too heavy to be pushed.
-* 'config_large2', same as 'config_large', but with two big mars rovers.
-
-Using your own playing field is also possible. A playing field is described by a '.yaml' file. Start the simulator with `ev3dev2simulator -t <relative path to your .yaml file>`. An example file can be found [here](example_world_config.yaml). Two standard playing fields are shown below.
+* 'config_large', a big playing field with a large mars rover (one with two bricks), three lakes with holes, and two rocks, of which one can be pushed and one is too heavy to be pushed. See the image below on the right, but ignore one of the two robots.
+* 'config_large2', same as 'config_large', but with two big mars rovers. See the image below on the right.
 
 <img src="img/small.PNG" height="280" />
 <img src="img/large.PNG" height="280" />
+
+Using your own playing field is also possible. A playing field is described by a '.yaml' file. Start the simulator with `ev3dev2simulator -t <relative path to your .yaml file>`. An example file can be found [here](example_world_config.yaml). Two standard playing fields are shown below. The robots can either be configured by describing its parts in the playing field file or seperately described and referenced in the configuration file by describing the robot type. The two included types are: `large_robot` and `small_robot`. Use a relative path to your files instead of the predefined types to include your own robot type. 
+
 
 All possible command line options are shown below.
 
@@ -83,6 +82,8 @@ optional arguments:
   -m, --maximized       Show simulator maximized
 ```
 
+Please note that the exact behaviour of the last 3 options are highly dependant on the used graphics card and operating system. If they seem to fail, see the section below to adjust the size of the screen while the simulator is running.
+
 ## Using the simulator
 
 After settings up the simulator and starting the brick scripts there are several ways to influence the simulator. The following key binding are available:
@@ -93,10 +94,4 @@ After settings up the simulator and starting the brick scripts there are several
 
 The cursor can be used to drag robots and obstacles or to resize the playing field. Left-click dragging, moves objects to a different position, right-mouse dragging rotates objects. Dragging the outer border of the window rescales the window. 
 
-To reset the playing field, all scripts controlling bricks should be stopped. If you want to change the script of a brick, stop the current script. The simulator will request the start of a script for the brick that was stopped.
-
-## Bluetooth
-
-To support communication between bricks, the [PyBluez](https://github.com/pybluez/pybluez) BluetoothSocket is also simulated by the ev3dev2simulator. The Bluetooth connection is simulated using a regular TCP/IP socket as shown in the figure below. To use Bluetooth, import the globally available module using `import bluetooth`. An example on how to use Bluetooth can be found [here](https://github.com/ev3dev-python-tools/ev3dev2simulator/blob/internship-niels-okker/testprograms/BluetoothHelper.py). 
-
-<img src="img/image5.png" height="200" />
+To reset the playing field, all scripts controlling bricks should be stopped. If you want to change the script of a brick, stop the current script of that brick. The simulator will request the start of the script for the brick that was stopped.
