@@ -9,7 +9,7 @@ simulator is designed specifically to simulate bricks running the
 operating system ev3dev\[2\] and its corresponding ev3dev Python
 library\[3\]. The second version of this library is called ’ev3dev2’.
 
-As [1](#fig:overview) shows, the simulator can be configured to simulate
+As the figure below shows, the simulator can be configured to simulate
 multiple robots that each consist of multiple bricks. Multiple bricks on
 a robot are useful to allow for additional sensors and actuators to be
 connected. The software created by the user that would be run on a
@@ -22,7 +22,7 @@ A single configuration file determines the ’world’ setup; it describes
 the robots and additional obstacles that are in the virtual world and
 what sensors and actuators are connected to the different bricks.
 
-![overview of using the simulator](img/bricks_simulator_overview.png)
+<img src="img/bricks_simulator_overview.png" alternative="overview of using the simulator" height="300" />
 
 The rest of this documents defines the inner workings of the simulator,
 including how it handles physics, how the ’world’ is visualised, how
@@ -89,7 +89,7 @@ objects.
 The simulator has support for various configurations. Configurations are
 described in a YAML file. A configuration describes a virtual world that
 may contain a selection of obstacles and robots. An example of a
-configuration file can be found in [8](#appendix-b-configuration). Four
+configuration file can be found at the end of this page. Four
 configurations are shipped with the simulator. One configuration using a
 simple robot with one brick, a configuration with a ‘Mars Rover’, which
 is a robot with two bricks, a configuration with two simple robots and
@@ -137,8 +137,7 @@ visualisation. This has the consequence that sensor measurements based
 on the physics such as the ultrasonic sensor must be converted back
 based on this scaling. The scaling is based on the size of the ’world’
 in the configuration file and the screen size found in the settings
-file. The exact measurements (in millimeters) of the robot can be found
-in [7](#appendix-a-robot-measurements).
+file. The exact measurements (in millimeters) of the robot can be found at the end of this page.
 
 <div id="robots">
 
@@ -169,13 +168,13 @@ simplified quadrilateral shape to improve the simulation performance.
 #### Ultrasonic sensor
 
 
-![image](img/image1.png)
+<img src="img/image1.png" height="150" />
 
 The ultrasonic sensor, which is pointing forward, measures distance
 using Pymunk’s *segment queries*. These can be seen as ray-casts, i.e.
 something is shot from a point in a given direction (drawing an
 invisible straight line) until it hits an object. See
-[\[fig:rays\_us\]](#fig:rays_us), where the lines are drawn. The
+the image above, where the lines are drawn. The
 distance between the objects is the length of the line. The ultrasonic
 sensor draws two lines, one for each eye, to better simulate the real
 robot. If both ’eyes’ see an object, the measurement of the left eye
@@ -246,9 +245,9 @@ to simulator. These brick Python applications using the fake API are now
 seen as ’clients’ of the simulator. To facilitate the connections
 between a client and the simulator, TCP/IP sockets are used. Commands
 are sent over these connections. The connection and messages of one
-brick ’client’ are shown in [2](#fig:communication_between).
+brick ’client’ are shown in the figure below.
 
-![communication between client and simulator](img/image2.png)
+<img src="img/image2.png" height="150" />
 
 Types of commands:
 
@@ -285,14 +284,14 @@ is forwarded to the right *RobotSimulator* object based on which
 *RobotSimulator* object was given on startup.
 
 How a single message is processed within the simulator is shown in
-[3](#fig:message_handling). It comes in as a message in bytes, then it
+the figure below. It comes in as a message in bytes, then it
 gets forwarded to the message processor which translates it to a request
 or a series of jobs that gets added to the robot simulator. This call
 may then return the total job time of the actuator action (in case of
 motor jobs) or the sensor value.
 
-![handling of a message within the
-simulator](img/message_processing.png)
+<img src="img/message_processing.png" height="150" />
+
 
 ## Internal structure
 
@@ -336,13 +335,13 @@ run on the GUI thread, draws the current state based on the *WorldState*
 and *RobotStates*. It retrieves the sprites and draws them. The sprites
 are drawn per list to improve the performance. The underlying software
 is able to efficiently render batches of sprites. A summary of the
-workings of the simulator is shown in [4](#fig:domain).
+workings of the simulator is shown in the figure below.
 
-![handling of a message within the simulator](img/domain.png)
+<img src="img/domain.png" height="350" />
 
 # Bluetooth
 
-![image](img/image5.png)
+<img src="img/image5.png" height="150" />
 
 Some robots support two or more bricks/clients. In the real world, these
 bricks can communicate via Bluetooth. This communication is most often
@@ -361,9 +360,8 @@ regular Python socket functions and vice versa.
 
 # ’Faking’ the ev3dev2 library with connectors
 
-<span>R</span><span>0.12</span>
 
-![image](img/image6.png)
+<img src="img/image6.png" height="280" />
 
 To gather data about the executing behavior of the robot, it is
 necessary to somehow tap into the internal ev3dev2 Python library
@@ -375,8 +373,7 @@ desire.
 
 For example, the *motor.py* file. This file contains classes like
 *LargeMotor* and *MoveTank,* which provide a way to send instructions to
-the robot’s motors. The base class is the *Motor* class, see
-[\[fig:motor\_class\_inheritance\]](#fig:motor_class_inheritance). This
+the robot’s motors. The base class is the *Motor* class, see the figure above. This
 class interacts with the robot’s hardware via writing variables to
 files. Much of the movement logic is in the MoveTank and *MotorSet*
 classes. The *Motor* class mostly holds setters for hardware-specific
@@ -388,27 +385,17 @@ The variables are set to the *Motor* class whenever a function in for
 example the *MotorSet* class is processing a movement. This function
 then calls a function in the *Motor* class, to execute a movement using
 the already set variables. The interception of these calls is done using
-a *Connector*. A connector needs to keep track of the variables which
-are set and also intercept the call which executes the movement. In the
-*Motor* class, a *MotorConnector* is initialized. This connector
-intercepts the previously mentioned setters
-([\[fig:interception\_of\_speed\_setter\]](#fig:interception_of_speed_setter))
-and functions that execute the movement
-([6](#fig:interception_of_movement_exection)).
+a *Connector*. A connector needs to keep track of the variables which are set and also intercept the call which executes the movement. In the *Motor* class, a *MotorConnector* is initialized. This connector intercepts the previously mentioned setters (figure below, left image) and functions that execute the movement (figure below, right image).
 
-![image](img/image8.png)
-<span id="fig:interception_of_speed_setter" label="fig:interception_of_speed_setter">\[fig:interception\_of\_speed\_setter\]</span>
-
-![image](img/image7.png)
-<span id="fig:interception_of_movement_exection" label="fig:interception_of_movement_exection">\[fig:interception\_of\_movement\_exection\]</span>
+<img src="img/image8.png" height="61" />
+<img src="img/image7.png" height="61" />
 
 The *run\_to\_rel\_pos()* function of the *MotorConnector* (called in
-the last line of [6](#fig:interception_of_movement_exection)) will use
+the last line will use
 the intercepted movement variables to create a *RotateCommand*. This is
-sent to the simulator, see [7](#fig:command_from_motor_to_simulator).
+sent to the simulator, see the figure below.
 
-![command from motor to simulator](img/image9.png)
-
+<img src="img/image9.png" height="130" /><br>
 The process of intercepting data using connectors is repeated by other
 components like *Leds* and *Sound*. The sensor classes do not send data
 to the simulator, but they request data. This is done by a
