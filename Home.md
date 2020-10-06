@@ -95,3 +95,78 @@ After settings up the simulator and starting the brick scripts there are several
 The cursor can be used to drag robots and obstacles or to resize the playing field. Left-click dragging, moves objects to a different position, right-mouse dragging rotates objects. Dragging the outer border of the window rescales the window. 
 
 To reset the playing field, all scripts controlling bricks should be stopped. If you want to change the script of a brick, stop the current script of that brick. The simulator will request the start of the script for the brick that was stopped.
+
+## Single instance
+
+The ev3dev2simulator enforces that only one instance of the simulator can be run.
+
+When a simulator is running, and you  then startup a new simulator window:
+ * the new simulator sees that another simulator is already running and exits
+ * the already simulator's window is raised so that it becomes visible again.
+
+
+## Features not yet supported
+
+The simulator does not yet support the full ev3dev2 API. When looking at the ev3dev2  API's source files,  the below listed functions, classes, or specific class methods  are not yet supported. 
+
+We list what is NO supported, so the rest is supported. Meaning:
+* if only a specific python file is listed, then that whole file is not supported. Python files not listed ARE fully supported.
+* if within a python file a specific class/function is listed, then that class/function is not supported but all other class/functions in that file ARE supported.
+* if specific for a class a set of methods are listed, those methods are not supported, but the class itself and the other methods in the class ARE supported.
+
+### The current not supported listing is:
+
+button.py <br/>
+console.py 
+
+control/init.py<br/>
+control/GyroBalance.py <br/>
+control/rc\_tank.py<br/>
+control//webserver.py
+
+display.py <br/>
+ 
+motor.py
+
+* class ActuonixL1250Motor
+* class ActuonixL12100Motor
+* class DcMotor
+* class ServoMotor
+* class MoveJoystick
+  
+port.py <br/>
+power.py 
+
+sensor/init.py
+
+* def list\_sensors
+* class Sensor
+
+  * def bin\_data()
+  
+* class I2cSensor  
+
+sensor/lego.py
+
+* class ColorSensor
+
+  * def ambient\_light\_intensity()
+
+  
+* class UltrasonicSensor
+
+  * def other\_sensor\_present()
+  
+* class GyroSensor
+* class InfraredSensor
+* class SoundSensor
+* class LightSensor 
+
+sound.py 
+
+  * def get\_command\_processes()
+  * Class Sound
+  
+    * def get\_volume()
+    * def set\_volume()
+    * def get\_channel()
