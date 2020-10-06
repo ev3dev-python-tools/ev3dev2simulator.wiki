@@ -90,7 +90,7 @@ After settings up the simulator and starting the brick scripts there are several
 * q : quit the simulator
 * m : maximize simulator window
 * f : show simulator fullscreen (toggle)
-* t : toggle screen on which to show simulator in fullscreen mode. 
+* t : toggle screen in fullscreen mode; toggle only works at fullscreen mode.
 
 The cursor can be used to drag robots and obstacles or to resize the playing field. Left-click dragging, moves objects to a different position, right-mouse dragging rotates objects. Dragging the outer border of the window rescales the window. 
 
