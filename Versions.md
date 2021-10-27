@@ -4,7 +4,7 @@ For the ev3dev2simulator it is recommended to have the python3 ev3dev2 library v
 The [stable release of ev3dev at 2019-10-23](https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip ) comes with the python3 ev3dev2 library version '2.0.0beta5'.
 
 
-![version info read from ev3 brick](ev3_brick_ev3dev_version_info_from_about_screen.400.png)
+![version info read from ev3 brick](https://www.cs.ru.nl/lab/downloads/ev3_brick_ev3dev_version_info_from_about_screen.400.png)
 
 You can verify versions also by logging into the ev3 with ssh:
    
