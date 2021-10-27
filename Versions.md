@@ -1,6 +1,10 @@
 
-# Check versions
+For the ev3dev2simulator it is recommended to have the python3 ev3dev2 library version '2.0.0beta5' installed.
 
+
+
+You can verify versions also by logging into the ev3 with ssh:
+   
 
     $ ssh robot@192.168.0.1 # password: maker
 
