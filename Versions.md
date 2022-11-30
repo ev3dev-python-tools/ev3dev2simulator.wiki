@@ -36,4 +36,18 @@ You can verify versions also by logging into the ev3 with ssh:
 
     version of the python ev3dev2 library
     ---------------------------------------
-    __version__ = '2.0.0beta5'                         
+    __version__ = '2.0.0beta5'           
+
+
+## Fix for bluetooth problem in our image ev3dev-stretch-ev3-generic-2019-10-23.zip
+
+image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip
+
+issue with image: https://github.com/ev3dev/ev3dev/issues/1314
+
+There is a systemd-rfkill service. We don't need this since ConnMan will take care of this already. So we should be able to do the following:
+
+      sudo systemctl mask systemd-rfkill.service
+      sudo systemctl mask systemd-rfkill.socket
+
+This should make sure that systemd doesn't try to mess with with the Bluetooth adapter.             
