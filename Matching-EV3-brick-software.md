@@ -78,7 +78,7 @@ I have the following configure in my  ~/.ssh/config
 
 I then login with
 
-   ssh ev3    # met password 'maker'
+    ssh ev3    # supply password 'maker'
 
 
 
