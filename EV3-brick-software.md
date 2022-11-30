@@ -1,5 +1,6 @@
+The ev3dev2simulator emulates the python3 ev3dev2 library version '2.0.0beta5' to let your ev3dev2 program interact with the simulator.
 
-For the ev3dev2simulator it is recommended to have the python3 ev3dev2 library version '2.0.0beta5' installed.
+On the EV3 brick it is recommended to have the same python3 ev3dev2 library version '2.0.0beta5' installed.
 
 The [stable release of ev3dev at 2019-10-23](https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip ) ([alternative link](https://www.cs.ru.nl/lab/downloads/ev3dev-stretch-ev3-generic-2019-10-23.zip)) comes with the python3 ev3dev2 library version '2.0.0beta5'.
 This image has the kernel version '4.14.117-ev3dev-2.3.4-ev3'.  
