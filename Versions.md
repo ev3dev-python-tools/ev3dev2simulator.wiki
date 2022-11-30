@@ -39,9 +39,9 @@ You can verify versions also by logging into the ev3 with ssh:
     __version__ = '2.0.0beta5'           
 
 
-## Fix for bluetooth not available problem 
+# Fix for bluetooth not available problem 
 
-### Problem
+## Problem
 
 Sometimes after powering up the EV3, in the menu when you choose "Wireless and Networks" -> "Bluetooth", the screen will prompt “Not available”. If you meet this condition, the only fix was to just shut down your EV3 and start up again. Hoping that the reboot fixes it. Sometimes we needed to reboot several times!
 
@@ -49,7 +49,7 @@ Occurs in image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stret
 
 
 
-### solution
+## solution
 
 github issue: https://github.com/ev3dev/ev3dev/issues/1314
 
