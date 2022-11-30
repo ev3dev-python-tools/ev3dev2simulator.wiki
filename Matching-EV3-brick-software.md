@@ -86,12 +86,12 @@ I then login with
 
 Using the commandline
 
-   sudo hostnamectl set-hostname ev3dev1
+    sudo hostnamectl set-hostname ev3dev1
 
 
 Using a config utility:
    
-   sudo ev3dev-config
+    sudo ev3dev-config
      => advanced option => change hostname   => then exit,   and reboot
 
 then reboot the EV3 and the hostname will be changed.
