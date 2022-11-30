@@ -41,11 +41,11 @@ You can verify versions also by logging into the ev3 with ssh:
 
 ## Fix for bluetooth not available problem 
 
-image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip
+problem in image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip
 
-description issue: https://github.com/ev3dev/ev3dev/issues/1314
+github issue: https://github.com/ev3dev/ev3dev/issues/1314
 
-solution:
+### solution
 
 There is a systemd-rfkill service. We don't need this since ConnMan will take care of this already. So we should be able to do the following:
 
