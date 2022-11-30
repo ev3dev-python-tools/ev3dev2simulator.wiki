@@ -41,11 +41,19 @@ You can verify versions also by logging into the ev3 with ssh:
 
 ## Fix for bluetooth not available problem 
 
-problem in image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip
+### Problem
 
-github issue: https://github.com/ev3dev/ev3dev/issues/1314
+, we get in the menu the message is "not available in Brickman". After reboot it is available.
+
+Sometimes after powering up the EV3, in the menu when you choose "Wireless and Networks" -> "Bluetooth", the screen will prompt “Not available”. If you meet this condition, the only fix was to just shut down your EV3 and start up again. Hoping that the reboot fixes it. Sometimes we needed to reboot several times!
+
+Occurs in image: https://github.com/ev3dev/ev3dev/releases/download/ev3dev-stretch-2019-10-23/ev3dev-stretch-ev3-generic-2019-10-23.zip
+
+
 
 ### solution
+
+github issue: https://github.com/ev3dev/ev3dev/issues/1314
 
 There is a systemd-rfkill service. We don't need this since ConnMan will take care of this already. So we should be able to do the following:
 
