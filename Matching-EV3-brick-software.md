@@ -61,4 +61,52 @@ There is a systemd-rfkill service. We don't need this since ConnMan will take ca
       sudo systemctl mask systemd-rfkill.service
       sudo systemctl mask systemd-rfkill.socket
 
-This should make sure that systemd doesn't try to mess with with the Bluetooth adapter.             
+This should make sure that systemd doesn't try to mess with with the Bluetooth adapter.         
+
+
+# ssh login
+
+To ease the login to EV3 in usb-tethering mode with ssh
+I have the following configure in my  ~/.ssh/config
+
+    # using usb tethering
+    Host ev3
+       Hostname 192.168.0.1
+       User robot
+       #password: maker
+
+
+I then login with
+
+   ssh ev3    # met password 'maker'
+
+
+
+# change hostname EV3
+
+Using the commandline
+
+   sudo hostnamectl set-hostname ev3dev1
+
+
+Using a config utility:
+   
+   sudo ev3dev-config
+     => advanced option => change hostname   => then exit,   and reboot
+
+then reboot the EV3 and the hostname will be changed.
+
+**IMPORTANT:** Don't use the 'hostname' command to set the hostname of the ev3, because
+that is only temporarily and forgotten after a reboot.
+
+# fetch bluetooth mac-address
+
+Login with ssh on the EV3 and run the 'bluetoothctl' command to retreive th bluetooth mac-address of the EV3: 
+
+    robot@ev3dev16:~$ bluetoothctl
+    ...
+
+    [bluetooth]# list
+    Controller 78:DB:2F:29:F0:39 ev3dev16 [default]
+
+    
