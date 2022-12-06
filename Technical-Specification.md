@@ -47,15 +47,27 @@ output sound (Simpleaudio and pyttsx3), doing generic math (NumPy) and
 loading configuration files (PyYAML). The following table gives an
 overview of the python libraries are used within the simulator:
 
-| **Library** | **Version** |
-| :---------- | :---------- |
-| Arcade      | 2.3.9       |
-| NumPy       | 1.18.2      |
-| Pyglet      | 1.5.2       |
-| Pymunk      | 5.6.0       |
-| pyttsx3     | 2.81        |
-| PyYAML      | 5.3.1       |
-| Simpleaudio | 1.0.4       |
+Using pipdeptree package you can find out dependencies installed 
+
+    $ python -mpipdeptree -p ev3dev2simulator |grep -v pyobjc
+    ev3dev2simulator==2.0.6
+      - arcade [required: ==2.6.16, installed: 2.6.16]
+        - pillow [required: ~=9.1.1, installed: 9.1.1]
+        - pyglet [required: ==2.0.dev23, installed: 2.0.dev23]
+        - pymunk [required: ~=6.2.1, installed: 6.2.1]
+          - cffi [required: >=1.15.0, installed: 1.15.1]
+            - pycparser [required: Any, installed: 2.21]
+        - pytiled-parser [required: ==2.2.0, installed: 2.2.0]
+          - attrs [required: >=18.2.0, installed: 22.1.0]
+          - typing-extensions [required: Any, installed: 4.4.0]
+      - ev3devlogging [required: Any, installed: 1.0.1]
+      - numpy [required: Any, installed: 1.23.5]
+      - pyttsx3 [required: ==2.7, installed: 2.7]
+      - simpleaudio [required: ==1.0.4, installed: 1.0.4]
+      - strictyaml [required: Any, installed: 1.6.2]
+        - python-dateutil [required: >=2.6.0, installed: 2.8.2]
+          - six [required: >=1.5, installed: 1.16.0]
+
 
 #### Using text-to-speech
 
