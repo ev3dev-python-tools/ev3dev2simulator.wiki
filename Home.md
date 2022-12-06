@@ -4,7 +4,7 @@ to the code. After running the simulator, a user can run multiple Python applica
 
 # User manual
 
-The simulator is designed specifically to simulate bricks running the operating system [ev3dev](https://www.ev3dev.org/) and its corresponding [ev3dev Python library](https://github.com/ev3dev/ev3dev-lang-python). The second version of this library is called 'ev3dev2'. The simulator is currently developed to support version 2.0.0b5 of the ev3dev2 library. The simulator is tested with version 3.7 of Python, but should work for Python 3.6 and all subsequent versions.
+The simulator is designed specifically to simulate bricks running the operating system [ev3dev](https://www.ev3dev.org/) and its corresponding [ev3dev Python library](https://github.com/ev3dev/ev3dev-lang-python). The second version of this library is called 'ev3dev2'. The simulator is currently developed to support version 2.0.0b5 of the ev3dev2 library. The simulator is tested with version 3.8 of Python, but should work also for newer versions.
 
 The simulator can be configured to simulate multiple robots that each consist of multiple bricks. Multiple bricks on a robot are useful to allow additional sensors and actuators to be connected. The software created by the user that would be run on a brick does not connect to the normal ev3dev API/library that is installed on an actual brick, but uses a fake ev3dev API that is provided with the simulator. This fake API automatically connects to the simulator. There are two predefined playing fields included with the simulator, a small field with a small robot, and a big playing field with a big robot. It is also possible to [create your own playing field and robots](https://github.com/ev3dev-python-tools/ev3dev2simulator/wiki#configuring-the-simulator). 
 
@@ -13,7 +13,9 @@ To support communication between bricks, the [PyBluez](https://github.com/pyblue
 
 ## Getting started
 
-The only prerequisites for the simulator are python 3.7 and pip. Installation instructions for Python can be found [here](https://docs.python.org/3/using/index.html). Simulating robot sound works out of the box for Windows and macOS users. Linux user need to install [espeak](http://espeak.sourceforge.net/).
+The only prerequisites for the simulator are python 3.8.10 and pip. Installation instructions for Python can be found [here](https://docs.python.org/3/using/index.html). Simulating robot sound works out of the box for Windows and macOS users. Linux user need to install [espeak](http://espeak.sourceforge.net/).
+
+First, install **python 3.8.10**. For this python version the installation goes smoothly because there are precompiled binary wheels available for all dependencies. Newer versions of python will also work, but then you need a c build environment installed to build the c-code of the simpleaudio package.   
 
 The simulator is installed with pip using the following command:
 ```sh
