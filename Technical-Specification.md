@@ -49,7 +49,7 @@ overview of the python libraries are used within the simulator:
 
 Using pipdeptree package you can find out dependencies installed 
 
-    $ python -mpipdeptree -p ev3dev2simulator |grep -v pyobjc
+    $ python -mpipdeptree -p ev3dev2simulator -e pyobjc
     ev3dev2simulator==2.0.6
       - arcade [required: ==2.6.16, installed: 2.6.16]
         - pillow [required: ~=9.1.1, installed: 9.1.1]
