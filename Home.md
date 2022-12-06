@@ -26,6 +26,7 @@ First, for windows users it is strongly adviced to install **python 3.8.10**. Fo
 First install python3
       
      Download Python 3.8.10 from the Python website (https://www.python.org/downloads/). 
+     Note: 3.8.10 is the latest 3.8 version with installers.
       
 The simulator is installed with pip using the following command:
 ```sh
